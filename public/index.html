@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator - 2+2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        .calculation-display {
+            font-size: 36px;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-weight: bold;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 150px;
+        }
+        
+        .btn-calculate {
+            background-color: #667eea;
+            color: white;
+        }
+        
+        .btn-calculate:hover {
+            background-color: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-reset {
+            background-color: #f5365c;
+            color: white;
+        }
+        
+        .btn-reset:hover {
+            background-color: #d82d52;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 54, 92, 0.4);
+        }
+        
+        .result-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+        
+        .result-text {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .result-value {
+            font-size: 32px;
+            color: #11cdef;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Simple Calculator</h1>
+        
+        <div class="calculation-display">
+            2 + 2 = ?
+        </div>
+        
+        <div class="button-group">
+            <button class="btn-calculate" onclick="calculate()">
+                📊 Calculate
+            </button>
+            <button class="btn-reset" onclick="reset()">
+                🔄 Reset
+            </button>
+        </div>
+        
+        <div class="result-section">
+            <div class="result-text">Result:</div>
+            <div class="result-value" id="result">Click "Calculate" to see the result</div>
+        </div>
+    </div>
+    
+    <script>
+        function calculate() {
+            fetch('/calculate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').textContent = data.result;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('result').textContent = 'Error calculating';
+            });
+        }
+        
+        function reset() {
+            document.getElementById('result').textContent = 'Click "Calculate" to see the result';
+        }
+    </script>
+</body>
+</html>
